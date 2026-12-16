@@ -1,0 +1,17 @@
+{
+ "id": "./",
+ "name": "Прорешка",
+ "short_name": "Прорешка",
+ "description": "Тренажёр экзаменов по своим билетам",
+ "lang": "ru",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eeeafd",
+ "theme_color": "#6144e8",
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+ ]
+}

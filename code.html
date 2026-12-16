@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6144e8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Прорешка: тренажёр экзаменов</title>
+<meta name="claude:search" content="Прорешка: приложение для подготовки к экзаменам по собственным билетам. Пользователь создаёт экзамены по предметам, добавляет билеты и вопросы с вариантами ответов вручную или из файла, затем решает их по порядку, вперемешку, работает над ошибками и избранным. Яркий интерфейс с главным меню и плитками, настройки темы, работает на телефоне и компьютере.">
+<style>
+:root{--bg:#eeeafd;--cd:#fff;--tx:#1d1a3a;--mu:#716d94;--ac:#6144e8;--ac2:#8b6cf7;--g:#14804a;--gb:#dff5e8;--r:#c8372d;--rb:#fde6e3;--bd:#e6e1f8;--b2:#ece8fc;--sh:0 10px 30px rgba(98,70,220,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#121022;--cd:#1b1832;--tx:#eeecfa;--mu:#a29fc4;--ac:#9b86ff;--ac2:#b99cff;--g:#6fe0a4;--gb:#123a2a;--r:#ff9b92;--rb:#42201f;--bd:#2c2852;--b2:#262246;--sh:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;overflow-x:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,textarea,pre,.qt,.cm p{user-select:text;-webkit-user-select:text}
+input,textarea{font-size:16px}
+#app{max-width:1040px;margin:0 auto;padding:14px 16px 96px}
+h1{font-size:1.7rem;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}h2{font-size:1.15rem;margin:22px 0 10px}
+small,.mu{color:var(--mu);font-size:.85rem}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;background:var(--b2);min-height:46px;font-weight:600;transition:transform .08s ease,opacity .15s;max-width:100%}
+button:active{transform:scale(.97);opacity:.9}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.b1{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.ic{min-height:42px;padding:8px 12px;background:transparent;font-size:1.3rem}
+.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;margin:0 -16px 16px;padding:10px 16px;background:var(--bg)}
+.top h1{flex:1;font-size:1.4rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#5b3fe0,#8a63f5 65%,#b58bff);color:#fff;border-radius:26px;padding:26px 24px;margin:8px 0 18px;box-shadow:var(--sh)}
+@media(min-width:600px){.hero h1,.hero p{max-width:60%}}
+.hero small{color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.hero h1{margin:6px 0 8px;font-size:1.7rem}
+.hero p{margin:0 0 18px;opacity:.9;max-width:520px}
+.hs{display:flex;gap:10px}.hs div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:.8rem}.hs b{display:block;font-size:1.4rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles .tile:last-child:nth-child(odd){grid-column:span 2}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tile,.tiles .tile:last-child:nth-child(odd){grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}#app{padding-top:32px}.hero h1{font-size:1.9rem}}
+.tile{position:relative;background:var(--cd);box-shadow:var(--sh);border:1px solid var(--bd);border-radius:20px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.tile .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.tile b{font-size:1.02rem;overflow-wrap:anywhere}.tile small{font-weight:400;padding-right:30px}
+.chev{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--b2);display:grid;place-items:center;font-style:normal;color:var(--mu)}
+.list{display:grid;gap:12px}
+@media(min-width:720px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c{background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh);border-radius:18px;padding:16px;text-align:left;width:100%}
+.c b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.ico2{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;margin-bottom:10px}
+.bar{height:7px;border-radius:5px;background:var(--b2);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stats div{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:10px 4px;text-align:center;font-size:1.3rem;font-weight:700}.stats small{display:block;font-weight:400;font-size:.75rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips button{min-height:38px;padding:8px 14px;border-radius:999px;font-weight:500}
+.li{display:flex;gap:6px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--bd)}.li span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:36px 10px;color:var(--mu)}.empty div{font-size:3rem}.empty p{margin:8px 0 0}
+.strip{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:4px 0;margin-bottom:12px}
+.strip i{flex:1 1 6px;min-width:6px;height:10px;font-size:0;border-radius:5px;background:var(--bd);cursor:pointer}
+.strip i.g{background:var(--g)}.strip i.r{background:var(--r)}.strip i.cur{outline:2px solid var(--tx);outline-offset:2px}
+.qt{font-size:1.35rem;line-height:1.35;margin:8px 0 20px;letter-spacing:-.01em;font-weight:700}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font-weight:500;background:var(--cd);border:2px solid var(--bd);border-radius:16px;margin-bottom:10px;padding:14px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;background:var(--b2)}.opt span{flex:1;overflow-wrap:anywhere}
+.opt.g{background:var(--gb);border-color:var(--g)}.opt.r{background:var(--rb);border-color:var(--r)}
+.opt.g::after{content:"✓";font-weight:700;color:var(--g)}.opt.r::after{content:"✗";font-weight:700;color:var(--r)}
+.opt.done{pointer-events:none}
+.cm{background:var(--cd);border-left:4px solid var(--ac);border-radius:12px;padding:12px 14px;margin:12px 0}
+label{display:block;margin:16px 0 6px;font-weight:600;font-size:.9rem}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--cd);border:2px solid var(--bd);border-radius:14px;padding:12px}
+.orow{display:flex;gap:8px;align-items:center;margin-bottom:8px}.orow input[type=text]{flex:1}.orow input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--ac)}
+.srow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.sb{flex:1;min-width:0}.sb small{display:block}
+.sctl{flex:none}
+.srow.stack .sctl{flex:1 1 100%}
+.srow.stack .seg{width:100%}
+.seg{display:flex;background:var(--b2);border-radius:12px;padding:3px;max-width:100%}
+.seg button{min-height:36px;padding:6px 10px;background:transparent;font-weight:500;flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg .on{background:var(--cd);box-shadow:var(--sh);font-weight:700}
+.sw{width:52px;min-height:30px;height:30px;padding:0;border-radius:15px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--ac)}.sw.on::after{left:25px}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;max-width:90vw;text-align:center}
+.big{font-size:4rem;font-weight:800;margin:10px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:.8rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--cd);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:4}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;background:transparent;min-height:48px;padding:6px;color:var(--mu);border-radius:12px}
+nav button span{font-size:1.3rem}nav button.on{color:var(--ac)}
+nav .logo,nav .nt{display:none}
+nav em{font-style:normal}
+.nonav nav{display:none}
+@media(min-width:900px){
+ body{padding-left:230px}.nonav{padding-left:0}
+ nav{top:0;bottom:0;right:auto;width:230px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-right:1px solid var(--bd);padding:24px 14px}
+ nav button{flex:none;flex-direction:row;gap:12px;font-size:1rem;justify-content:flex-start;padding:12px 14px;border-radius:14px}
+ nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+ nav .logo{display:flex;align-items:center;font-size:1.3rem;padding:4px 12px 20px}
+ nav .nt{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px 14px;color:var(--mu)}
+ .top{margin:0 0 16px;padding:10px 0}
+}
+.hi{position:absolute;right:10px;bottom:0;width:300px;max-width:42%}
+@media(max-width:600px){.hi{display:none}}
+.hb{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#4a35c8;border-radius:999px;margin-bottom:16px;min-height:42px}
+.ri{width:38px;height:38px;border-radius:12px;background:var(--b2);display:grid;place-items:center;flex:none;color:var(--ac)}
+.dg{background:var(--rb);color:var(--r)}
+.dots{display:flex;gap:12px;margin:12px 0 18px;flex-wrap:wrap}.dot{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%}.dot.on{outline:3px solid var(--tx);outline-offset:2px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sg .c b{font-size:1.5rem}
+.two{display:grid;gap:12px;margin-top:12px}
+@media(min-width:720px){.two{grid-template-columns:2fr 1fr}}
+button svg{vertical-align:-4px;flex:none}
+.empty svg{color:var(--ac);opacity:.7}
+.lg{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;margin-right:10px}
+nav .tg{flex:none;width:48px;height:28px;min-height:28px;padding:0;border-radius:14px;background:var(--bd);position:relative}
+nav .tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+nav .tg.on{background:var(--ac)}nav .tg.on::after{left:23px}
+.kbd{display:block}
+@media(hover:none){.kbd{display:none}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav><div id="app"></div><div id="toast"></div>
+<script>
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S={exams:[],st:{},fav:{},log:{},cfg:{theme:'auto',sopt:true,auto:true,fs:16}};
+try{const r=localStorage.getItem('tk2');
+ if(r){const o=JSON.parse(r);S={...S,...o,cfg:{...S.cfg,...o.cfg}}}
+ else{const o=JSON.parse(localStorage.getItem('tk1')||'null');
+  if(o&&o.sets){S.exams=o.sets.filter(s=>!/ПДД/.test(s.name)).map(s=>({id:s.id,name:s.name,tickets:s.qs.length?[{id:uid(),name:'Билет 1',qs:s.qs}]:[]}));S.st=o.st||{};S.fav=o.fav||{}}}}catch(e){}
+const save=()=>{try{localStorage.setItem('tk2',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyCfg(){const d=S.cfg.theme==='auto'?mq.matches:S.cfg.theme==='dark';document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.fontSize=S.cfg.fs+'px';
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#121022':'#6144e8'}
+if(mq.addEventListener)mq.addEventListener('change',applyCfg);applyCfg();
+
+let V={v:'home'},Q=null,E=null,COL='#6144e8';
+const pl=(n,a,b,c)=>{const m=n%100,k=n%10;return n+' '+(m>10&&m<20?c:k==1?a:k>1&&k<5?b:c)};
+const qsOf=e=>e.tickets.flatMap(t=>t.qs),allQ=()=>S.exams.flatMap(qsOf);
+const lrn=l=>l.filter(q=>S.st[q.id]&&S.st[q.id].ok&&!S.st[q.id].w).length;
+const wr=l=>l.filter(q=>S.st[q.id]&&S.st[q.id].w),fv=l=>l.filter(q=>S.fav[q.id]);
+const pc=(a,b)=>b?Math.round(a/b*100):0;
+const ex=()=>S.exams.find(e=>e.id===V.eid),tk=()=>{const e=ex();return e&&e.tickets.find(t=>t.id===V.tid)};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
+
+/* ---------- Навигация: своя история, кнопка «Назад» Android возвращает на экран выше ---------- */
+const parentOf=()=>{const v=V.v;
+ if(v==='quiz'||v==='res')return{...Q.from};
+ if(v==='tick')return{v:'exam',eid:V.eid};
+ if(v==='exam'||v==='add')return{v:'exams'};
+ if(v==='edit'||v==='imp')return{v:'tick',eid:V.eid,tid:V.tid};
+ return{v:'home'}};
+const hasEntry=()=>!!(history.state&&history.state.a);
+function setV(nv){
+ if(nv.v==='home'&&hasEntry()){V=nv;R();scrollTo(0,0);history.back();return}
+ if(nv.v!=='home'&&!hasEntry())history.pushState({a:1},'');
+ V=nv;R();scrollTo(0,0)}
+function go(v,eid,tid){setV({v,eid:eid||V.eid,tid:tid||V.tid})}
+function back(){if(hasEntry())history.back();else{V=parentOf();R();scrollTo(0,0)}}
+addEventListener('popstate',()=>{V=parentOf();R();scrollTo(0,0);if(V.v!=='home')history.pushState({a:1},'')});
+history.replaceState(null,'');
+
+function R(){$('#app').innerHTML=({home:vHome,exams:vExams,add:vAdd,exam:vExam,tick:vTick,edit:vEdit,imp:vImp,quiz:vQuiz,res:vRes,set:vSet,stat:vStat})[V.v]();
+ document.body.classList.toggle('nonav',V.v==='quiz'||V.v==='res');
+ document.querySelectorAll('.empty>div').forEach(d=>d.innerHTML=ic({exams:'folder',exam:'ticket',tick:'help'}[V.v]||'folder',48));
+ const g={home:'home',set:'set',stat:'stat'}[V.v]||'exams';
+ $('#nav').innerHTML=`<div class="logo"><span class="lg">${ic('cap',22)}</span><b>Прорешка</b></div>`+[['home','home','Главная'],['exams','book','Экзамены'],['stat','chart','Статистика'],['set','sliders','Настройки']].map(([v,i,t])=>`<button class="${g===v?'on':''}" onclick="go('${v}')">${ic(i,22)}<em>${t}</em></button>`).join('')+`<div class="nt">${ic('sun',18)}<button class="tg ${document.documentElement.dataset.theme==='dark'?'on':''}" onclick="cyc()" role="switch" aria-label="Тёмная тема" aria-checked="${document.documentElement.dataset.theme==='dark'}"></button>${ic('moon',18)}<span>Тёмная тема</span></div>`}
+function cyc(){setC('theme',document.documentElement.dataset.theme==='dark'?'light':'dark')}
+function arm(k,f){if(V.arm!==k){V.arm=k;return toast('Нажми ещё раз, чтобы подтвердить')}f()}
+const hd=(t,r='')=>`<div class="top"><button class="ic" onclick="back()" aria-label="Назад">${ic('back',22)}</button><h1>${esc(t)}</h1>${r}</div>`;
+const bar=(a,b)=>`<div class="bar"><i style="width:${pc(a,b)}%"></i></div>`;
+
+const IV={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+sliders:'<path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>',
+cap:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.3.4-2.3 1.7-2.3H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+type:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+ff:'<path d="m5 5 7 7-7 7M13 5l7 7-7 7"/>',
+dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ul:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+refresh:'<path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/>',
+play:'<path d="M7 4.5v15l12-7.5z"/>',
+ticket:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+percent:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+chev:'<path d="m9 6 6 6-6 6"/>',
+back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const ic=(n,s=22,f='none')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${f}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IV[n]}</svg>`;
+const TI={'Мои экзамены':'book','Добавить экзамен':'plus','Работа над ошибками':'history','Избранное':'star','Настройки':'sliders'};
+const CAP=`<svg class="hi" viewBox="0 0 300 250"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd3ff"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a38bd"/><stop offset="1" stop-color="#2a1c85"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a69ff"/><stop offset="1" stop-color="#5a3de0"/></linearGradient></defs>
+<circle cx="190" cy="140" r="96" fill="#fff" opacity=".1"/><circle cx="215" cy="95" r="52" fill="#fff" opacity=".08"/>
+<path d="M0 205C60 178 110 225 175 200S265 185 300 198V250H0Z" fill="#fff" opacity=".13"/>
+<ellipse cx="172" cy="236" rx="78" ry="9" fill="#24157a" opacity=".28"/>
+<path d="M60 52l9 11M80 38l3 14M48 76l12 3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<g transform="rotate(8 170 150)"><rect x="113" y="85" width="130" height="155" rx="18" fill="#bdb0f2"/><rect x="105" y="75" width="130" height="155" rx="18" fill="url(#pg)"/>
+<rect x="125" y="108" width="26" height="26" rx="8" fill="url(#bx)"/><path d="M131 121l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="162" y="115" width="56" height="10" rx="5" fill="#cfc4fb"/>
+<rect x="125" y="148" width="26" height="26" rx="8" fill="url(#bx)"/><path d="M131 161l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="162" y="155" width="46" height="10" rx="5" fill="#cfc4fb"/>
+<rect x="125" y="188" width="26" height="26" rx="8" fill="#e4defc"/><rect x="162" y="195" width="52" height="10" rx="5" fill="#e4defc"/></g>
+<g transform="rotate(-6 165 55)"><path d="M118 62v28c0 14 94 14 94 0V62L165 80Z" fill="#3b2aa6"/><path d="M165 14 248 46 165 80 82 46Z" fill="url(#cg)"/><path d="M165 14 248 46 165 52Z" fill="#fff" opacity=".12"/><circle cx="165" cy="47" r="5.5" fill="#ffc94d"/><path d="M165 47 236 56V98" stroke="#ffc94d" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M230 96h12l3 20h-18z" fill="#ffc94d"/></g></svg>`;
+const tile=(c,t,s,f)=>`<button class="tile" onclick="${f}"><span class="ico" style="--c:${c}">${ic(TI[t],26)}</span><b>${t}</b><small>${s}</small><i class="chev">${ic('chev',16)}</i></button>`;
+
+/* ---------- Экраны ---------- */
+function vHome(){const A=allQ();
+ return `<div class="hero">${CAP}<small>Прорешка · тренажёр экзаменов</small><h1>Готовься по своим билетам</h1><p>Добавляй вопросы, решай их вперемешку и возвращайся к ошибкам, пока не запомнишь всё.</p><button class="hb" onclick="go('exams')">${ic('play',16,'currentColor')} Начать обучение</button>
+ <div class="hs"><div><b>${S.exams.length}</b>${pl(S.exams.length,'экзамен','экзамена','экзаменов').split(' ')[1]}</div><div><b>${A.length}</b>${pl(A.length,'вопрос','вопроса','вопросов').split(' ')[1]}</div><div><b>${lrn(A)}</b>выучено</div></div></div>
+ <div class="tiles">${tile('#5558e8','Мои экзамены',pl(S.exams.length,'экзамен','экзамена','экзаменов'),"go('exams')")}
+ ${tile('#14a05a','Добавить экзамен','Новый предмет',"go('add')")}
+ ${tile('#e5484d','Работа над ошибками',pl(wr(A).length,'вопрос','вопроса','вопросов'),"run('err','all')")}
+ ${tile('#f5a623','Избранное',pl(fv(A).length,'вопрос','вопроса','вопросов'),"run('fav','all')")}
+ ${tile('#7a8299','Настройки','Тема, ответы, копия',"go('set')")}</div>`}
+
+function vExams(){return hd('Мои экзамены')+`<button class="b1" style="width:100%;margin-bottom:14px" onclick="go('add')">+ Добавить экзамен</button>`+
+ (S.exams.length?`<div class="list">${S.exams.map(e=>{const q=qsOf(e);return `<button class="c" onclick="go('exam','${e.id}')"><span class="ico2" style="background:${e.col||'#6144e8'}">${esc(e.name[0].toUpperCase())}</span><b>${esc(e.name)}</b><small>${pl(e.tickets.length,'билет','билета','билетов')} · ${pl(q.length,'вопрос','вопроса','вопросов')}</small>${bar(lrn(q),q.length)}</button>`}).join('')}</div>`
+ :`<div class="empty"><div>🗂</div><p>Экзаменов пока нет. Добавь первый, например «Физика».</p></div>`)}
+
+function vAdd(){return hd('Новый экзамен')+`<label>Название предмета</label><input type="text" id="en" placeholder="Например: Физика" onkeydown="if(event.key==='Enter')mkEx()">
+ <div class="chips">${['Физика','Математика','Химия','Биология','История','Анатомия','Английский язык','Право'].map(n=>`<button onclick="$('#en').value='${n}'">${n}</button>`).join('')}</div>
+ <label>Цвет экзамена</label><div class="dots">${['#6144e8','#3b82f6','#14b8a6','#f59e0b','#ec4899'].map(c=>`<button class="dot ${COL===c?'on':''}" style="background:${c}" aria-label="Цвет" onclick="COL='${c}';document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d===this))"></button>`).join('')}</div>
+ <div class="row"><button onclick="back()">Отмена</button><button class="b1" onclick="mkEx()">Создать экзамен</button></div>`}
+function mkEx(){const n=$('#en').value.trim();if(!n)return toast('Введи название');const e={id:uid(),name:n,col:COL,tickets:[]};S.exams.push(e);save();go('exam',e.id)}
+
+function vExam(){const e=ex();if(!e)return vHome();const A=qsOf(e);
+ return hd(e.name,`<button class="ic" onclick="arm('e',()=>{S.exams=S.exams.filter(x=>x.id!==V.eid);save();go('exams')})" aria-label="Удалить экзамен">${ic('trash',20)}</button>`)+
+ `<div class="stats"><div>${e.tickets.length}<small>билетов</small></div><div>${A.length}<small>вопросов</small></div><div>${lrn(A)}<small>выучено</small></div><div>${wr(A).length}<small>ошибок</small></div></div>
+ <div class="row"><button class="b1" onclick="run('shuf','exam')">Тренироваться</button><button onclick="run('err','exam')">Ошибки</button><button onclick="run('fav','exam')">Избранное</button></div>
+ <h2>Билеты</h2><div class="row"><input type="text" id="tn" placeholder="Билет ${e.tickets.length+1}" style="flex:3" onkeydown="if(event.key==='Enter')mkT()"><button class="b1" onclick="mkT()">+ Билет</button></div><div style="height:12px"></div>
+ ${e.tickets.length?`<div class="list">${e.tickets.map(t=>`<button class="c" onclick="go('tick','${e.id}','${t.id}')"><b>${esc(t.name)}</b><small>${pl(t.qs.length,'вопрос','вопроса','вопросов')} · выучено ${lrn(t.qs)}</small>${bar(lrn(t.qs),t.qs.length)}</button>`).join('')}</div>`:`<div class="empty"><div>🎟</div><p>Билетов пока нет. Добавь первый.</p></div>`}`}
+function mkT(){const e=ex(),n=$('#tn').value.trim()||'Билет '+(e.tickets.length+1);const t={id:uid(),name:n,qs:[]};e.tickets.push(t);save();go('tick',e.id,t.id)}
+
+function vTick(){const t=tk();if(!t)return vHome();
+ return hd(t.name,`<button class="ic" onclick="arm('t',()=>{ex().tickets=ex().tickets.filter(x=>x.id!==V.tid);save();go('exam')})" aria-label="Удалить билет">${ic('trash',20)}</button>`)+
+ `<div class="stats"><div>${t.qs.length}<small>вопросов</small></div><div>${lrn(t.qs)}<small>выучено</small></div><div>${wr(t.qs).length}<small>ошибок</small></div><div>${fv(t.qs).length}<small>избранных</small></div></div>
+ <div class="row"><button class="b1" onclick="run('ord','tick')">По порядку</button><button class="b1" onclick="run('shuf','tick')">Перемешать</button></div>
+ <div class="row" style="margin-top:10px"><button onclick="newQ()">+ Вопрос</button><button onclick="IM='';window._fn='';go('imp')">Импорт из файла</button></div>
+ <h2>Вопросы</h2>${t.qs.length?'':'<div class="empty"><div>❓</div><p>Вопросов пока нет. Добавь вручную или загрузи файл.</p></div>'}
+ ${t.qs.map((q,i)=>`<div class="li"><span>${i+1}. ${esc(q.q)}</span><button class="ic" onclick="editQ('${q.id}')" aria-label="Изменить">${ic('pen',20)}</button><button class="ic" onclick="delQ('${q.id}')" aria-label="Удалить">${ic('trash',20)}</button></div>`).join('')}`}
+function delQ(id){const t=tk();t.qs=t.qs.filter(q=>q.id!==id);delete S.st[id];delete S.fav[id];save();R()}
+
+function newQ(){E={qid:'',q:'',o:['','','',''],c:0,e:''};go('edit')}
+function editQ(id){const q=tk().qs.find(x=>x.id===id);E={qid:id,q:q.q,o:[...q.o],c:q.c,e:q.e||''};go('edit')}
+function rmOpt(i){E.o.splice(i,1);if(E.c>i)E.c--;else if(E.c===i)E.c=0;R()}
+function vEdit(){return hd(E.qid?'Редактирование':'Новый вопрос')+`<label>Вопрос</label><textarea rows="3" oninput="E.q=this.value">${esc(E.q)}</textarea>
+ <label>Варианты ответа. Отметь кружком правильный</label>
+ ${E.o.map((o,i)=>`<div class="orow"><input type="radio" name="c" aria-label="Правильный" ${E.c===i?'checked':''} onchange="E.c=${i}"><input type="text" value="${esc(o)}" oninput="E.o[${i}]=this.value" placeholder="Вариант ${i+1}">${E.o.length>2?`<button class="ic" onclick="rmOpt(${i})" aria-label="Удалить вариант">${ic('x',18)}</button>`:''}</div>`).join('')}
+ <button onclick="E.o.push('');R()">+ Вариант</button>
+ <label>Пояснение (необязательно)</label><textarea rows="3" oninput="E.e=this.value">${esc(E.e)}</textarea>
+ <div class="row" style="margin-top:18px"><button class="b1" onclick="saveQ(0)">Сохранить</button>${E.qid?'':'<button onclick="saveQ(1)">Сохранить и добавить ещё</button>'}</div>`}
+function saveQ(more){const o=E.o.map(x=>x.trim()).filter(Boolean),right=E.o[E.c]&&E.o[E.c].trim();
+ if(!E.q.trim())return toast('Введи текст вопроса');if(o.length<2)return toast('Нужно минимум 2 варианта');if(!right)return toast('Отметь правильный ответ');
+ const q={id:E.qid||uid(),q:E.q.trim(),o,c:o.indexOf(right),e:E.e.trim()},t=tk();
+ if(E.qid)t.qs[t.qs.findIndex(x=>x.id===E.qid)]=q;else t.qs.push(q);save();
+ if(more){toast('Вопрос добавлен');newQ()}else back()}
+
+function run(mode,scope){let l=scope==='all'?allQ():scope==='exam'?qsOf(ex()):tk().qs;
+ if(mode==='err')l=wr(l);if(mode==='fav')l=fv(l);
+ if(!l.length)return toast(mode==='err'?'Ошибок пока нет':mode==='fav'?'Избранное пусто':'Сначала добавь вопросы');
+ if(mode!=='ord')l=shuf(l);
+ const items=l.map(q=>{let ix=q.o.map((_,i)=>i);if(S.cfg.sopt)ix=shuf(ix);return{id:q.id,q:q.q,e:q.e,o:ix.map(i=>q.o[i]),c:ix.indexOf(q.c)}});
+ const from=(V.v==='quiz'||V.v==='res')?Q.from:{...V};
+ Q={items,i:0,a:items.map(()=>null),title:{ord:'По порядку',shuf:'Вперемешку',err:'Работа над ошибками',fav:'Избранное'}[mode],from,again:()=>run(mode,scope)};
+ setV({...from,v:'quiz'})}
+function vQuiz(){const q=Q.items[Q.i],a=Q.a[Q.i],last=Q.i===Q.items.length-1;
+ return `<div class="top"><button class="ic" onclick="if(Q.a.some(x=>x!=null))finish();else closeQ()" aria-label="Выйти">${ic('x',22)}</button><h1>${Q.title}</h1><small>${Q.i+1} / ${Q.items.length}</small></div>
+ <div class="strip">${Q.items.map((x,i)=>`<i class="${i===Q.i?'cur ':''}${Q.a[i]==null?'':Q.a[i]===x.c?'g':'r'}" onclick="Q.i=${i};R()">${i+1}</i>`).join('')}</div>
+ <h2 class="qt">${esc(q.q)}</h2>
+ ${q.o.map((o,i)=>`<button class="opt ${a==null?'':'done '}${a!=null&&i===q.c?'g':a===i?'r':''}" onclick="pick(${i})"><b>${i+1}</b><span>${esc(o)}</span></button>`).join('')}
+ <button class="ic" style="font-size:1rem;color:var(--ac);display:flex;gap:8px;align-items:center" onclick="tfav('${q.id}')">${ic('star',18,S.fav[q.id]?'currentColor':'none')} ${S.fav[q.id]?'В избранном':'Добавить в избранное'}</button>
+ ${a!=null&&q.e?`<div class="cm"><b>Пояснение</b><p style="margin:6px 0 0">${esc(q.e)}</p></div>`:''}
+ <button class="b1" style="width:100%;margin-top:10px" onclick="nxt()">${last?'Завершить':'Дальше'}</button>
+ <p class="mu kbd" style="text-align:center">На компьютере: клавиши 1–9 выбирают ответ, Enter — дальше</p>`}
+function pick(i){if(Q.a[Q.i]!=null)return;const q=Q.items[Q.i],k=Q.i,s=S.st[q.id]||(S.st[q.id]={ok:0,bad:0});Q.a[k]=i;
+ if(i===q.c){s.ok++;s.w=0}else{s.bad++;s.w=1}
+ const dk=new Date().toISOString().slice(0,10),lg=S.log[dk]||(S.log[dk]={a:0,ok:0});lg.a++;if(i===q.c)lg.ok++;save();R();
+ if(i===q.c&&S.cfg.auto&&k<Q.items.length-1){const cur=Q;setTimeout(()=>{if(V.v==='quiz'&&Q===cur&&Q.i===k)nxt()},900)}}
+function nxt(){if(Q.i<Q.items.length-1){Q.i++;R();scrollTo(0,0)}else finish()}
+function tfav(id){if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();R()}
+function closeQ(){back()}
+function finish(){if(V.v!=='quiz')return;V={...V,v:'res'};R();scrollTo(0,0)}
+function vRes(){const n=Q.items.length,ok=Q.a.filter((a,i)=>a===Q.items[i].c).length;
+ return `<div style="text-align:center;padding-top:30px"><p class="mu">${Q.title}</p><div class="big">${ok} / ${n}</div><p>${pc(ok,n)}% верных ответов. ${n-ok?'Ошибок: '+(n-ok):'Без ошибок!'}</p>
+ <div class="row" style="margin-top:24px"><button onclick="closeQ()">Закрыть</button><button class="b1" onclick="Q.again()">Ещё раз</button></div></div>`}
+
+function vImp(){return hd('Импорт вопросов')+`<label>Выбери файл (.txt, .csv, .json) или вставь текст</label><input type="file" accept=".txt,.csv,.json,text/plain" onchange="rf(this)">
+ <textarea id="it" rows="9" style="margin-top:10px" oninput="IM=this.value;window._fn=''" placeholder="Вставь вопросы сюда">${esc(IM)}</textarea>
+ <button class="b1" style="width:100%;margin:12px 0" onclick="doImp()">Добавить в «${esc(tk().name)}»</button>
+ <label>Формат .txt: вопросы разделены пустой строкой, верный ответ со звёздочкой</label>
+ <pre>1. Столица Франции?
+А) Лондон
+*Б) Париж
+В) Рим
+Пояснение: необязательная строка.</pre>
+ <label>Формат .csv (через точку с запятой)</label><pre>вопрос;номер верного;пояснение;вариант 1;вариант 2;вариант 3</pre>
+ <label>Формат .json</label><pre>[{"q":"Вопрос","o":["А","Б"],"c":2,"e":"Пояснение"}]</pre>`}
+let IM='';
+function rf(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{IM=r.result;window._fn=f.name;$('#it').value=IM};r.readAsText(f,'utf-8')}
+function parse(t,n){t=t.replace(/^\uFEFF/,'').trim();if(!t)return[];
+ if(/\.json$/i.test(n||'')||t[0]==='['){return JSON.parse(t).map(x=>({q:x.q||x.question,o:x.o||x.options||[],c:(Number(x.c??x.correct)||1)-1,e:x.e||x.explanation||''}))}
+ if(/\.csv$/i.test(n||'')||/^[^\n]*;[^\n]*;/.test(t)){const d=t.includes(';')?';':'\t';
+  return t.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const p=l.split(d).map(x=>x.trim().replace(/^"|"$/g,''));return{q:p[0],c:(Number(p[1])||1)-1,e:p[2]||'',o:p.slice(3).filter(Boolean)}})}
+ return t.split(/\n\s*\n/).map(b=>{const ls=b.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);let q='',o=[],c=-1,e='';
+  ls.forEach((l,i)=>{const em=l.match(/^(пояснение|комментарий)\s*:\s*(.*)/i);if(em){e=em[2];return}
+   if(i===0){q=l.replace(/^\d+[.)]\s*/,'');return}
+   const m=l.startsWith('*');if(m)l=l.slice(1).trim();l=l.replace(/^([0-9]+|[А-Яа-яA-Za-z])[.)]\s*/,'');if(m)c=o.length;o.push(l)});
+  return{q,o,c,e}})}
+function doImp(){let l;try{l=parse(IM,window._fn)}catch(e){return toast('Не удалось прочитать формат')}
+ l=l.filter(x=>x.q&&x.o&&x.o.length>=2&&x.c>=0&&x.c<x.o.length);
+ if(!l.length)return toast('Не нашёл вопросов. Проверь формат и отметку верного ответа');
+ tk().qs.push(...l.map(x=>({id:uid(),q:x.q,o:x.o,c:x.c,e:x.e})));save();window._fn='';IM='';toast('Добавлено вопросов: '+l.length);back()}
+
+function vStat(){const A=allQ(),L=Object.values(S.log||{}),a=L.reduce((x,y)=>x+y.a,0),k=L.reduce((x,y)=>x+y.ok,0),Lr=lrn(A),pr=pc(Lr,A.length),C=2*Math.PI*52;
+ const dy=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{k:d.toISOString().slice(0,10),n:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][d.getDay()]}});
+ const v=dy.map(d=>{const l=(S.log||{})[d.k];return l&&l.a?pc(l.ok,l.a):null}),W=560,H=180,px=i=>34+i*(W-54)/6,py=p=>H-28-p/100*(H-50),pts=v.map((p,i)=>p==null?null:[px(i),py(p)]).filter(Boolean);
+ return hd('Статистика')+`<div class="sg"><div class="c"><span class="ico2" style="background:#5b8def">${ic('check',22)}</span><b>${a}</b><small>ответов</small></div><div class="c"><span class="ico2" style="background:#14b890">${ic('percent',22)}</span><b>${pc(k,a)}%</b><small>верных</small></div><div class="c"><span class="ico2" style="background:#f59e0b">${ic('star',22)}</span><b>${Lr}</b><small>выучено</small></div></div>
+ <div class="two"><div class="c"><b>Динамика результатов</b><small>Доля верных ответов за 7 дней</small><svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:8px">${[0,50,100].map(p=>`<line x1="34" x2="${W-20}" y1="${py(p)}" y2="${py(p)}" style="stroke:var(--bd)"/><text x="0" y="${py(p)+4}" font-size="12" style="fill:var(--mu)">${p}%</text>`).join('')}<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" style="stroke:var(--ac)" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" style="fill:var(--ac)"/>`).join('')}${dy.map((d,i)=>`<text x="${px(i)}" y="${H-6}" font-size="12" text-anchor="middle" style="fill:var(--mu)">${d.n}</text>`).join('')}</svg>${pts.length?'':'<p class="mu" style="text-align:center">Реши несколько вопросов, и здесь появится график.</p>'}</div>
+ <div class="c" style="text-align:center"><b>Общий прогресс</b><svg viewBox="0 0 140 140" style="width:150px;margin-top:8px"><circle cx="70" cy="70" r="52" fill="none" stroke-width="14" style="stroke:var(--b2)"/><circle cx="70" cy="70" r="52" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pr/100} ${C}" transform="rotate(-90 70 70)" style="stroke:var(--ac)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--tx)">${pr}%</text></svg><small>выучено от всех вопросов</small></div></div>`}
+
+const seg=(k,o)=>`<div class="seg" role="radiogroup">${o.map(([v,l])=>`<button role="radio" aria-checked="${String(S.cfg[k])===String(v)}" class="${String(S.cfg[k])===String(v)?'on':''}" onclick="setC('${k}','${v}')">${l}</button>`).join('')}</div>`;
+const sw=k=>`<button class="sw ${S.cfg[k]?'on':''}" role="switch" aria-label="${k}" aria-checked="${!!S.cfg[k]}" onclick="setC('${k}',${!S.cfg[k]})"></button>`;
+const IC={'Тема':ic('palette',20),'Размер текста':ic('type',20),'Перемешивать варианты':ic('shuffle',20),'Автопереход':ic('ff',20)};
+const sr=(t,d,c,stack)=>`<div class="srow${stack?' stack':''}"><span class="ri">${IC[t]||''}</span><div class="sb"><b>${t}</b><small>${d}</small></div><div class="sctl">${c}</div></div>`;
+function setC(k,v){S.cfg[k]=k==='fs'?+v:v;save();applyCfg();R()}
+function vSet(){return hd('Настройки')+
+ sr('Тема','Оформление приложения',seg('theme',[['auto','Авто'],['light','Светлая'],['dark','Тёмная']]),true)+
+ sr('Размер текста','Размер шрифта во всём приложении',seg('fs',[[14,'Меньше'],[16,'Обычный'],[19,'Крупнее']]),true)+
+ sr('Перемешивать варианты','Порядок ответов меняется, чтобы не запоминать позицию',sw('sopt'))+
+ sr('Автопереход','После верного ответа сразу открывается следующий вопрос',sw('auto'))+
+ `<h2>Данные</h2><p class="mu">Всё хранится на этом устройстве. Сделай резервную копию, чтобы перенести вопросы на другое.</p>
+ <textarea id="bk" rows="4" placeholder="Здесь появится копия. Или вставь сюда копию для восстановления"></textarea>
+ <div class="row" style="margin-top:10px"><button onclick="mk()">${ic('dl',18)} Создать копию</button><button class="b1" onclick="rs()">${ic('ul',18)} Восстановить</button></div>
+ <div class="row" style="margin-top:10px"><button onclick="arm('st',()=>{S.st={};S.log={};save();toast('Статистика сброшена');R()})">${ic('refresh',18)} Сбросить статистику</button><button class="dg" onclick="arm('all',()=>{S.exams=[];S.st={};S.fav={};save();go('home')})">${ic('trash',18)} Удалить все данные</button></div>`}
+function mk(){const b=$('#bk');b.value=JSON.stringify({exams:S.exams,st:S.st,fav:S.fav});b.select();toast('Скопируй текст и сохрани его')}
+function rs(){try{const o=JSON.parse($('#bk').value);if(!Array.isArray(o.exams))throw 0;S.exams=o.exams;S.st=o.st||{};S.fav=o.fav||{};save();toast('Восстановлено');go('home')}catch(e){toast('Не получилось прочитать копию')}}
+
+document.addEventListener('keydown',e=>{if(V.v!=='quiz'||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='Enter'&&Q.a[Q.i]!=null)nxt();else if(/^[1-9]$/.test(e.key)&&Q.items[Q.i].o.length>=+e.key)pick(+e.key-1)});
+R();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
